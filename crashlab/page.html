@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent-crash-lab results</title>
+<style>
+:root { color-scheme: light dark; --bg: #ffffff; --ink: #191919; --soft: #666666; --line: #e7e7e7; --plain: #e7e7e7; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #191919; --ink: #efefef; --soft: #9c9c9c; --line: #303030; --plain: #474747; }
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 760px; padding: 24px 16px 64px; background: var(--bg); color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 19px; margin: 40px 0 8px; }
+p { margin: 8px 0; max-width: 65ch; }
+a { color: inherit; }
+.legend { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 8px; }
+.legend span { display: inline-block; width: 36px; margin-right: 8px; }
+.legend span, td a { border-radius: 4px; text-align: center; font-weight: 600; text-decoration: none; color: #0b0b0b; }
+.scroll { overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 2px; width: 100%; table-layout: fixed; min-width: 300px; }
+th { font-size: 13px; font-weight: 500; color: var(--soft); text-align: left; vertical-align: bottom; padding: 4px 4px 4px 0; overflow-wrap: anywhere; }
+td { padding: 0; }
+td a { display: block; min-height: 36px; line-height: 36px; font-variant-numeric: tabular-nums; }
+td a:hover, td a:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.once { background: #0aac23; }
+.repeated { background: #fbb315; }
+.resume_failed { background: #f18a59; }
+.legend .lost, td .lost { background: #dc3c3d; color: #ffffff; }
+.legend .documented, td .documented { background: var(--plain); color: var(--ink); }
+summary { cursor: pointer; padding: 8px 0; font-weight: 500; }
+details { border-top: 1px solid var(--line); }
+ol { padding-left: 0; list-style: none; font-size: 14px; }
+ol li { border-top: 1px solid var(--line); padding: 8px 0; scroll-margin-top: 16px; }
+ol li:target { outline: 2px solid var(--ink); outline-offset: 4px; }
+code, pre { font: 13px/1.5 ui-monospace, Consolas, monospace; }
+code { display: block; overflow-wrap: anywhere; color: var(--soft); }
+pre { overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>What happens twice when an AI agent's process dies?</h1>
+<p>Each cell is one run: the process is killed at that point, restarted, and resumed with the framework's
+own resume feature. An outside ledger counts what really happened. Tap a cell for the command that
+reproduces it.</p>
+<p>"before" is before the action, "after" is after the action but before the framework saves it, and
+"saved" is after that save. A cell shows the worst step in its run, and ×2 means that a step ran twice.</p>
+<ul class="legend">{{LEGEND}}</ul>
+{{SECTIONS}}
+<h2>Wording test with real models</h2>
+<pre>{{WORDING}}</pre>
+<h2>Every run and its command</h2>
+{{COMMANDS}}
+</body>
+</html>

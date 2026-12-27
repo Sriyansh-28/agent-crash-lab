@@ -1,0 +1,241 @@
+"""Build docs/index.html and the README's numbers from the files in results/.
+
+python -m crashlab.report
+
+No number is typed by hand: a missing result shows up as __.
+"""
+
+import json
+import re
+from html import escape
+from pathlib import Path
+from typing import Any
+
+from crashlab.cases import BOTH_SIGNALS, SETUPS, SIGNALS, STEPS
+from crashlab.wording import load, summary
+
+ROOT = Path(__file__).parent.parent
+TITLES = {
+    "three_steps": "1. Three steps in a row",
+    "parallel": "2. Two parallel branches that join",
+    "crew_tools": "3. A Crew with three tasks, each using a tool",
+    "two_tools": "4. One Strands turn that calls two tools at once",
+    "approval": "5. Paused for human approval",
+    "killed_twice": "6. Killed twice: in the first run, then in the resume",
+    "storage": "7. CrewAI: JSON storage against SQLite storage",
+}
+# Worst first. Each verdict has a symbol, so colour is never the only signal.
+VERDICTS = {
+    "lost": ("0", "never happened"),
+    "resume_failed": ("!", "never happened, and the resume failed"),
+    "repeated": ("×", "happened more than once"),
+    "documented": ("i", "happened again, and the docs say it may"),
+    "once": ("✓", "every step happened exactly once"),
+}
+
+
+def load_cases(scenario: str, safe: bool = False) -> list[dict[str, Any]]:
+    path = ROOT / "results" / f"{scenario}{'_safe' if safe else ''}.json"
+    return json.loads(path.read_text("utf-8"))["cases"] if path.exists() else []
+
+
+def worst(case: dict[str, Any]) -> str:
+    found = case["verdicts"].values()
+    return next(verdict for verdict in VERDICTS if verdict in found)
+
+
+def command(case: dict[str, Any]) -> str:
+    parts = [case["scenario"], case["setup"], case["crash_at"], case["signal"]]
+    flag = " --safe" if case["safe"] else ""
+    return f"docker compose run --rm lab python -m crashlab {' '.join(parts)}{flag}"
+
+
+def anchor(case: dict[str, Any]) -> str:
+    parts = [case["scenario"], case["setup"], case["crash_at"], case["signal"]]
+    return re.sub(r"[^a-zA-Z0-9]+", "-", "-".join(parts)) + ("-safe" if case["safe"] else "")
+
+
+def tally(cases: list[dict[str, Any]]) -> str:
+    """"12 of 27", or __ when there are no results yet."""
+    bad = sum(worst(case) not in ("once", "documented") for case in cases)
+    return f"{bad} of {len(cases)}" if cases else "__"
+
+
+# ---------------------------------------------------------------- web page
+
+
+def cell(case: dict[str, Any]) -> str:
+    verdict = worst(case)
+    symbol = VERDICTS[verdict][0]
+    if verdict == "repeated":
+        symbol = f"×{max(case['counts'].values())}"
+    counts = ", ".join(f"{step} {n}" for step, n in case["counts"].items())
+    label = f"{case['setup']}, killed at {case['crash_at']}: {verdict} ({counts})"
+    return (
+        f'<td><a class="{verdict}" href="#{anchor(case)}" title="{escape(label)}" '
+        f'aria-label="{escape(label)}">{symbol}</a></td>'
+    )
+
+
+def table(cases: list[dict[str, Any]]) -> str:
+    setups = list(dict.fromkeys(case["setup"] for case in cases))
+    points = list(dict.fromkeys(case["crash_at"] for case in cases))
+    by_key = {(case["crash_at"], case["setup"]): case for case in cases}
+    head = "".join(f"<th>{setup.replace('-', ' ')}</th>" for setup in setups)
+    rows = "".join(
+        f"<tr><th>{point.replace(':', ' ')}</th>"
+        + "".join(cell(by_key[point, setup]) for setup in setups) + "</tr>"
+        for point in points
+    )
+    return f'<div class="scroll"><table><tr><th>killed at</th>{head}</tr>{rows}</table></div>'
+
+
+def section(scenario: str) -> str:
+    html = f'<h2 id="{scenario}">{TITLES[scenario]}</h2>'
+    for safe in (False, True):
+        cases = load_cases(scenario, safe)
+        for signal in SIGNALS.get(scenario, BOTH_SIGNALS):
+            chosen = [case for case in cases if case["signal"] == signal]
+            if not chosen:
+                continue
+            name = f"{signal}{', with the safe action helper' if safe else ''}"
+            opened = "" if safe or signal == "SIGTERM" else " open"
+            html += (
+                f"<details{opened}><summary>{name}: {tally(chosen)} runs went wrong</summary>"
+                f"{table(chosen)}</details>"
+            )
+    return html
+
+
+def commands() -> str:
+    rows = ""
+    for scenario in STEPS:
+        for case in load_cases(scenario) + load_cases(scenario, safe=True):
+            counts = " ".join(f"{step}={n}" for step, n in case["counts"].items())
+            hung = ", hung until SIGKILL" if case["hung"] else ""
+            rows += (
+                f'<li id="{anchor(case)}"><b>{worst(case)}</b> {counts}{hung}'
+                f"<code>{command(case)}</code></li>"
+            )
+    return f"<ol>{rows}</ol>"
+
+
+def page() -> str:
+    legend = "".join(
+        f'<li><span class="{name}">{symbol}</span> <b>{name}</b>: {meaning}</li>'
+        for name, (symbol, meaning) in VERDICTS.items()
+    )
+    template = (Path(__file__).parent / "page.html").read_text("utf-8")
+    for key, value in {
+        "LEGEND": legend,
+        "SECTIONS": "".join(section(scenario) for scenario in STEPS),
+        "WORDING": wording_lines() or "No results yet.",
+        "COMMANDS": commands(),
+    }.items():
+        template = template.replace(f"{{{{{key}}}}}", value)
+    return template
+
+
+# ------------------------------------------------------------------ README
+
+
+def wording_lines() -> str:
+    return "\n".join(summary(load(ROOT / "results" / "wording.jsonl")))
+
+
+def readme_grid() -> str:
+    """Runs that went wrong, for each setup and scenario, killed with SIGKILL."""
+    setups = list(dict.fromkeys(setup for names in SETUPS.values() for setup in names))
+    lines = [
+        "| Scenario | " + " | ".join(setups) + " |",
+        "|---|" + "---|" * len(setups),
+    ]
+    for scenario in STEPS:
+        cases = [case for case in load_cases(scenario) if case["signal"] == "SIGKILL"]
+        row = [
+            tally([case for case in cases if case["setup"] == setup])
+            if setup in SETUPS[scenario] else ""
+            for setup in setups
+        ]
+        lines.append(f"| {TITLES[scenario]} | " + " | ".join(row) + " |")
+    return "\n".join(lines)
+
+
+def killed_step_repeated(cases: list[dict[str, Any]]) -> str:
+    hits = sum(case["counts"][case["crash_at"].split(":")[0]] > 1 for case in cases)
+    return f"{hits} of {len(cases)}" if cases else "__"
+
+
+def headline() -> str:
+    """Single SIGKILL right after an action, over every setup and scenario."""
+    single = [name for name in STEPS if name not in ("killed_twice", "storage")]
+    cases = [
+        case
+        for name in single
+        for case in load_cases(name)
+        if case["signal"] == "SIGKILL" and case["crash_at"].endswith(":after")
+    ]
+    return (
+        "**When a process was killed right after an action, the resumed run did that action "
+        f"again in {killed_step_repeated(cases)} cases.**"
+    )
+
+
+def helper_table() -> str:
+    lines = ["| Killed | Without the helper | With the helper |", "|---|---|---|"]
+    for point in ("before", "after", "saved", "gap"):
+        row = []
+        for safe in (False, True):
+            cases = [
+                case
+                for name in STEPS
+                if name != "killed_twice"
+                for case in load_cases(name, safe)
+                if case["crash_at"].endswith(f":{point}")
+            ]
+            repeats = sum(max(case["counts"].values()) > 1 for case in cases)
+            row.append(f"{repeats} of {len(cases)}" if cases else "" if point == "gap" else "__")
+        lines.append(f"| {point} | {row[0]} | {row[1]} |")
+    path = ROOT / "results" / "helper_time.json"
+    added = json.loads(path.read_text("utf-8"))["added_ms"] if path.exists() else "__"
+    return "\n".join(lines) + f"\n\nIt adds {added} ms to an action (median)."
+
+
+def hang_table() -> str:
+    cases = load_cases("sigterm_hang")
+    setups = list(dict.fromkeys(case["setup"] for case in cases))
+    lines = ["| Setup | Stuck until SIGKILL |", "|---|---|"]
+    for setup in setups:
+        mine = [case["hung"] for case in cases if case["setup"] == setup]
+        lines.append(f"| {setup} | {sum(mine)} of {len(mine)} |")
+    return "\n".join(lines) if cases else "__"
+
+
+BLOCKS = {
+    "headline": headline,
+    "grid": readme_grid,
+    "helper": helper_table,
+    "hang": hang_table,
+    "wording": lambda: f"```\n{wording_lines() or '__'}\n```",
+}
+
+
+def fill_readme(text: str) -> str:
+    """Replace what is between <!-- name --> and <!-- /name --> markers."""
+    for name, build in BLOCKS.items():
+        block = f"<!-- {name} -->\n{build()}\n<!-- /{name} -->"
+        text = re.sub(f"<!-- {name} -->.*?<!-- /{name} -->", lambda _: block, text, flags=re.S)
+    return text
+
+
+def main() -> None:
+    (ROOT / "docs").mkdir(exist_ok=True)
+    (ROOT / "docs" / "index.html").write_text(page(), "utf-8", newline="\n")
+    readme = ROOT / "README.md"
+    if readme.exists():
+        readme.write_text(fill_readme(readme.read_text("utf-8")), "utf-8", newline="\n")
+    print(readme_grid())
+
+
+if __name__ == "__main__":
+    main()

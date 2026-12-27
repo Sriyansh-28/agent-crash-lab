@@ -1,0 +1,170 @@
+# agent-crash-lab
+
+<!-- headline -->
+**When a process was killed right after an action, the resumed run did that action again in 10 of 10 cases.**
+<!-- /headline -->
+
+This repo kills an AI agent's process in the middle of a task, restarts it with the framework's own
+resume feature, and counts which real actions happened twice and which never happened. The counts come
+from a ledger that the framework never touches.
+
+Wording test with real models:
+
+<!-- wording -->
+```
+__
+```
+<!-- /wording -->
+
+## Results
+
+Each cell is the number of runs in which at least one step was repeated or lost, out of all kill points,
+using `SIGKILL`. Repeats that the documentation describes are not counted as wrong.
+
+<!-- grid -->
+| Scenario | crewai-default | crewai-all-events | crewai-sigterm | strands-file | strands-snapshot | crewai-default-sqlite | crewai-all-events-sqlite |
+|---|---|---|---|---|---|---|---|
+| 1. Three steps in a row | __ | __ | __ | __ | __ |  |  |
+| 2. Two parallel branches that join | __ | __ |  | __ | __ |  |  |
+| 3. A Crew with three tasks, each using a tool | 3 of 9 | 3 of 9 |  |  |  |  |  |
+| 4. One Strands turn that calls two tools at once |  |  |  | 3 of 6 | 5 of 6 |  |  |
+| 5. Paused for human approval | __ | __ |  | __ | __ |  |  |
+| 6. Killed twice: in the first run, then in the resume | __ | __ |  | __ | __ |  |  |
+| 7. CrewAI: JSON storage against SQLite storage | __ | __ |  |  |  | __ | __ |
+<!-- /grid -->
+
+The [results page](docs/index.html) shows every single run, including the `SIGTERM` ones, with the
+command that reproduces it.
+
+What the setups are:
+
+| Setup | Meaning |
+|---|---|
+| `crewai-default` | A checkpoint after each finished step (CrewAI's default) |
+| `crewai-all-events` | `on_events=["*"]` |
+| `crewai-sigterm` | The default, plus a checkpoint when `SIGTERM` arrives |
+| `strands-file` | `FileSessionManager`, which is deprecated but still works |
+| `strands-snapshot` | `SnapshotSessionManager`, the recommended one, with its default of saving when the whole call ends |
+| `...-sqlite` | The same CrewAI setup, storing checkpoints in SQLite instead of JSON files |
+
+### With the safe action helper
+
+[safe_action.py](crashlab/safe_action.py) gives each action a stable key and looks it up before acting.
+This table counts runs with any repeated step.
+
+<!-- helper -->
+| Killed | Without the helper | With the helper |
+|---|---|---|
+| before | 10 of 20 | __ |
+| after | 20 of 20 | __ |
+| saved | 4 of 20 | __ |
+| gap |  |  |
+
+It adds __ ms to an action (median).
+<!-- /helper -->
+
+The `gap` row is the case the helper **cannot** solve: the process dies after the outside action but
+before the key is saved. The next process finds no key, so it acts again. Saving the key first only
+swaps the problem, because a crash would then lose the action. Only the outside system can close this
+gap, by accepting the key and refusing duplicates.
+
+### CrewAI can get stuck on SIGTERM
+
+If `SIGTERM` arrives while the main thread is starting a worker thread, CrewAI's signal handler needs a
+lock that its own thread already holds. The process then ignores further `SIGTERM`s until it gets
+`SIGKILL`. This test sends the signal at that worst moment on purpose, so these are not everyday rates.
+
+<!-- hang -->
+__
+<!-- /hang -->
+
+## Run it
+
+```
+docker compose up --build
+```
+
+This runs the tests and then every scenario with the helper off. It writes to `results/` and calls no
+paid service. To run one case:
+
+```
+docker compose run --rm lab python -m crashlab three_steps crewai-default c:after SIGKILL
+```
+
+Other commands, with the same prefix:
+
+| Command | What it does |
+|---|---|
+| `python -m crashlab --safe` | Every scenario with the safe action helper |
+| `python -m crashlab.timing` | Measures the time the helper adds |
+| `python -m crashlab.hang` | Repeats the `SIGTERM` case |
+| `python -m crashlab.report` | Rebuilds the results page and the numbers in this file |
+
+The wording test needs a real model. [notebooks/wording_test.ipynb](notebooks/wording_test.ipynb) runs it
+on Google Colab with two small local models through Ollama.
+
+## How it works
+
+```mermaid
+flowchart LR
+    R[runner.py<br>parent process] -->|1. start| C[child.py<br>CrewAI or Strands]
+    C -->|does the step| A[action.py]
+    A -->|writes a row| L[(ledger<br>SQLite, WAL)]
+    A -->|kills itself at the chosen point| X((SIGKILL))
+    C -->|saves progress| S[(framework's<br>own storage)]
+    R -->|2. start again: resume| C
+    R -->|3. count rows| L
+    L --> V[verdict.py]
+```
+
+A step can be killed at three points:
+
+- `before`: the action has not happened;
+- `after`: the action happened, but the framework has not saved that yet;
+- `saved`: the framework has saved it.
+
+Verdicts come from the ledger only: `once`, `repeated`, `lost`, `resume_failed`, or `documented` when the
+framework's docs say that the step may run again.
+
+If there is no checkpoint yet, the resume starts the task again, because a user would have no other
+choice.
+
+## What others did first, and what this adds
+
+None of the basic findings here are my discovery.
+
+- [Call4Agents' crash test leaderboard](https://salahmakboul.github.io/call4agents/leaderboard) already
+  covers one approved payment and one crash across six frameworks, and reruns it every month.
+- [Resume Means Resume](https://arxiv.org/abs/2608.03836) (Sajjad Khan, 2026) defines what a resume should
+  guarantee and measures several frameworks with real `SIGKILL`s, CrewAI among them.
+- [Strands' chaos testing](https://strandsagents.com/docs/user-guide/evals-sdk/chaos_testing/) fakes tool
+  failures without killing the process.
+- [crewAI issue 9839](https://github.com/crewAIInc/crewAI/issues/9839) reported the `on_events=["*"]`
+  repeats, and [PR 9844](https://github.com/crewAIInc/crewAI/pull/9844) proposes a fix.
+- [crewAI issue 8441](https://github.com/crewAIInc/crewAI/issues/8441) reported that steps finished before
+  a human approval are forgotten, and [PR 8461](https://github.com/crewAIInc/crewAI/pull/8461) proposes a fix.
+- [Strands issue 5011](https://github.com/strands-agents/harness-sdk/issues/5011) reported finished tools
+  marked as interrupted when a run is cancelled. [PR 5012](https://github.com/strands-agents/harness-sdk/pull/5012)
+  fixed that and is in 1.71.0. It covers cancelled runs, not killed processes.
+- [Strands issue 7102](https://github.com/strands-agents/harness-sdk/issues/7102) asks for tool calls with
+  stable keys, the same idea as the helper here.
+
+What this repo adds: a kill at every step and at three points around each action, both signals, a second
+kill during the resume, and a test of whether the message a model sees after a crash changes what it does.
+
+## What failed, and what this does not show
+
+- **A scripted model is not a real one.** In every crash scenario the model follows a fixed plan and
+  always retries a failed step. Real models may not. Only the wording test uses real models, and only
+  two small ones, on one kind of task.
+- **The wording test starts from a rebuilt conversation**, not from a real crash. It uses the same
+  Strands code that repairs a conversation after one.
+- **Each grid cell is one run**, not a rate. The parallel scenarios use a two-second delay to fix the
+  order, so they do not show what happens when two branches finish at the same moment.
+- **`SIGTERM` results depend on timing.** Python cannot stop a worker thread, so after `SIGTERM` CrewAI's
+  worker still finishes its action while the main thread is already shutting down.
+- **The helper shares its database with the ledger.** In real use the outside system and the key store
+  are separate, which is exactly why the `gap` case exists.
+- The grid ran on one laptop, in Linux under WSL 2. LangGraph is not covered yet.
+
+Exact versions are pinned in [requirements.txt](requirements.txt) and printed in every results file.

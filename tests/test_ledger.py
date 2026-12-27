@@ -39,8 +39,8 @@ def test_verdicts(tmp_path: Path) -> None:
     ledger.record_exit("r", 0, -9)
     ledger.record_exit("r", 1, 0)
     steps = ["a", "b", "c"]
-    assert verdicts(ledger, "r", steps, documented=False) == {
+    assert verdicts(ledger, "r", steps, documented=set()) == {
         "a": "once", "b": "repeated", "c": "lost"}
-    assert verdicts(ledger, "r", steps, documented=True)["b"] == "documented"
+    assert verdicts(ledger, "r", steps, documented={"b"})["b"] == "documented"
     ledger.record_exit("r", 2, 1)
-    assert verdicts(ledger, "r", steps, documented=False)["c"] == "resume_failed"
+    assert verdicts(ledger, "r", steps, documented=set())["c"] == "resume_failed"

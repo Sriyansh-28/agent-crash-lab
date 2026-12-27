@@ -10,55 +10,63 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
+from crashlab.cases import STEPS, Case, documented_steps
 from crashlab.ledger import Ledger
+from crashlab.verdict import verdicts
 
-STEPS = {"three_steps": ["a", "b", "c"]}
 TIMEOUT_SECONDS = 120
-WORKERS = 3  # cases at once; each child needs a few hundred MB of memory
+WORKERS = 4  # cases at once; each child needs a few hundred MB of memory
 
 
-def run_cases(cases: list[tuple[str, ...]]) -> list[dict[str, Any]]:
+def run_cases(cases: list[Case], safe: bool = False) -> list[dict[str, Any]]:
     """Run independent cases side by side. Each has its own folder and ledger."""
     with ThreadPoolExecutor(WORKERS) as pool:
-        return list(pool.map(lambda case: run_case(*case), cases))
+        return list(pool.map(lambda case: run_case(*case, safe), cases))
 
 
 def run_case(
-    setup: str, scenario: str, crash_at: str = "", signal_name: str = "SIGKILL"
+    setup: str, scenario: str, crash_at: str, signal_name: str, safe: bool = False
 ) -> dict[str, Any]:
-    """Run one scenario with one kill, then resume it once."""
+    """Run one scenario, kill it at crash_at, then resume it.
+
+    "b:after+c:before" kills the first process at b and the resumed one at c.
+    """
     run_id = uuid.uuid4().hex[:12]
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+    steps = STEPS[scenario]
+    with tempfile.TemporaryDirectory() as folder:
         ledger = Ledger(Path(folder) / "ledger.db")
-        first, _ = _child(folder, ledger, run_id, 0, setup, scenario, crash_at, signal_name)
-        exit_codes, errors = [first], ""
-        if crash_at:
-            code, errors = _child(folder, ledger, run_id, 1, setup, scenario, "", signal_name)
-            exit_codes.append(code)
+        exit_codes = []
+        for attempt, point in enumerate([*crash_at.split("+"), ""]):
+            crash = {"CRASH_AT": point, "CRASH_SIGNAL": signal_name, "SAFE": "1" if safe else ""}
+            child = _child(folder, ledger, run_id, attempt, setup, scenario, crash)
+            exit_codes.append(child.returncode)
+            if point and signal_name == "SIGKILL" and child.returncode != -signal.SIGKILL:
+                raise RuntimeError(f"{setup} was not killed at {point}:\n{child.stderr[-2000:]}")
         counts = ledger.counts(run_id)
+        result = {
+            "setup": setup,
+            "scenario": scenario,
+            "crash_at": crash_at,
+            "signal": signal_name,
+            "safe": safe,
+            "counts": {step: counts.get(step, 0) for step in steps},
+            "verdicts": verdicts(ledger, run_id, steps, documented_steps(setup, scenario)),
+            "exit_codes": exit_codes,
+            "resume_error": child.stderr[-500:] if child.returncode else "",
+        }
         ledger.close()
-    return {
-        "setup": setup,
-        "scenario": scenario,
-        "crash_at": crash_at,
-        "signal": signal_name if crash_at else "",
-        "counts": {step: counts.get(step, 0) for step in STEPS[scenario]},
-        "exit_codes": exit_codes,
-        "resume_error": errors[-500:] if exit_codes[-1] != 0 else "",
-    }
+    return result
 
 
 def _child(
     folder: str, ledger: Ledger, run_id: str, attempt: int,
-    setup: str, scenario: str, crash_at: str, signal_name: str,
-) -> tuple[int, str]:
-    env = os.environ | {
+    setup: str, scenario: str, crash: dict[str, str],
+) -> subprocess.CompletedProcess[str]:
+    env = os.environ | crash | {
         "RUN_ID": run_id,
         "ATTEMPT": str(attempt),
         "LEDGER": str(Path(folder) / "ledger.db"),
         "STATE_DIR": str(Path(folder) / "state"),
-        "CRASH_AT": crash_at,
-        "CRASH_SIGNAL": signal_name,
         # Keep CrewAI from sending telemetry or traces over the network.
         "CREWAI_DISABLE_TELEMETRY": "true",
         "CREWAI_TRACING_ENABLED": "false",
@@ -69,6 +77,4 @@ def _child(
         env=env, capture_output=True, text=True, timeout=TIMEOUT_SECONDS,
     )
     ledger.record_exit(run_id, attempt, done.returncode)
-    if crash_at and signal_name == "SIGKILL" and done.returncode != -signal.SIGKILL:
-        raise RuntimeError(f"{setup} was not killed at {crash_at}:\n{done.stderr[-2000:]}")
-    return done.returncode, done.stderr
+    return done

@@ -3,12 +3,12 @@
 from crashlab.ledger import Ledger
 
 
-def verdicts(ledger: Ledger, run_id: str, steps: list[str], documented: bool) -> dict[str, str]:
-    """documented: the framework's docs say an action may run again after a resume."""
+def verdicts(ledger: Ledger, run_id: str, steps: list[str], documented: set[str]) -> dict[str, str]:
+    """documented: steps that the framework's docs say may run again after a resume."""
     counts = ledger.counts(run_id)
     resume_failed = ledger.last_exit_code(run_id) != 0
     return {
-        step: _verdict(counts.get(step, 0), resume_failed, documented) for step in steps
+        step: _verdict(counts.get(step, 0), resume_failed, step in documented) for step in steps
     }
 
 

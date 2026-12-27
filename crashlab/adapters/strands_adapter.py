@@ -1,16 +1,28 @@
-"""Strands: run an agent, and resume it with its own session manager."""
+"""Strands: run an agent or graph, and resume it with its own session manager."""
 
+import json
 from importlib.metadata import version
+from pathlib import Path
+from typing import Any
 
-from strands import Agent, tool
-from strands.hooks import MessageAddedEvent
+from strands import Agent, ToolContext, tool
+from strands.hooks import AfterNodeCallEvent, MessageAddedEvent
+from strands.multiagent import GraphBuilder
+from strands.multiagent.graph import Graph, GraphState
+from strands.session import SessionManager, SnapshotSessionManager
 from strands.session.file_session_manager import FileSessionManager
+from strands.storage import LocalFileStorage
 
 from crashlab.action import Context, act, crash_if
 from crashlab.scripted_model import ScriptedModel, finished_steps
 
 # Each scenario is the scripted model's plan: a list of turns, each a list of tools.
-PLANS = {"three_steps": [["a"], ["b"], ["c"]]}
+PLANS = {
+    "three_steps": [["a"], ["b"], ["c"]],
+    "two_tools": [["fast", "slow"]],
+    "approval": [["draft"], ["send"]],
+    "killed_twice": [["a"], ["b"], ["c"]],
+}
 
 
 def versions() -> dict[str, str]:
@@ -18,31 +30,111 @@ def versions() -> dict[str, str]:
 
 
 def run(ctx: Context, setup: str, scenario: str) -> None:
-    _agent(ctx, scenario)("Do every step in order.")
+    result = _build(ctx, setup, scenario)("Do every step in order.")
+    if scenario == "approval":
+        _answer(ctx, setup, result)
 
 
 def resume(ctx: Context, setup: str, scenario: str) -> None:
-    # The same session id makes Strands reload the saved messages.
-    _agent(ctx, scenario)("Continue.")
+    # The same session id makes Strands reload what it saved.
+    if scenario == "approval" and _requests(ctx).exists():
+        _answer(ctx, setup, None)
+        return
+    result = _build(ctx, setup, scenario)("Continue.")
+    if scenario == "approval":
+        _answer(ctx, setup, result)
 
 
-def _agent(ctx: Context, scenario: str) -> Agent:
+def _requests(ctx: Context) -> Path:
+    """The approval request the person has open. It lives outside the framework."""
+    return Path(ctx.state_dir) / "approval_request.json"
+
+
+def _answer(ctx: Context, setup: str, result: Any) -> None:
+    """The person answers yes. result is None if they were asked before the crash."""
+    if result is not None:
+        assert result.stop_reason == "interrupt", result.stop_reason
+        _requests(ctx).write_text(json.dumps([i.id for i in result.interrupts]))
+        crash_if(ctx, "ask", "saved")  # killed while waiting
+    ids = json.loads(_requests(ctx).read_text())
+    answers = [{"interruptResponse": {"interruptId": i, "response": "yes"}} for i in ids]
+    _build(ctx, setup, "approval")(answers)
+
+
+def _build(ctx: Context, setup: str, scenario: str) -> Agent | Graph:
+    if scenario == "parallel":
+        return _graph(ctx, setup)
+    return _agent(ctx, setup, scenario)
+
+
+def _session(ctx: Context, setup: str) -> SessionManager:
+    if setup == "strands-file":
+        return FileSessionManager(session_id=ctx.run_id, storage_dir=ctx.state_dir)
+    # The recommended manager, with its default: save when the whole call ends.
+    return SnapshotSessionManager(session_id=ctx.run_id, storage=LocalFileStorage(ctx.state_dir))
+
+
+def _agent(ctx: Context, setup: str, scenario: str) -> Agent:
     plan = PLANS[scenario]
     agent = Agent(
         model=ScriptedModel(plan),
-        tools=[_tool(ctx, step) for turn in plan for step in turn],
-        session_manager=FileSessionManager(session_id=ctx.run_id, storage_dir=ctx.state_dir),
+        tools=[
+            _send_with_approval(ctx) if scenario == "approval" and step == "send"
+            else _tool(ctx, step)
+            for turn in plan
+            for step in turn
+        ],
+        session_manager=_session(ctx, setup),
         callback_handler=None,
     )
 
-    # Registered after the session manager's own hook, so it runs once the
-    # message holding the tool result is already on disk.
+    # Registered after the session manager's own hook, so it runs once Strands
+    # has done whatever saving it does for the message with the tool result.
     def after_save(event: MessageAddedEvent) -> None:
         for step in finished_steps([event.message]):
             crash_if(ctx, step, "saved")
 
     agent.hooks.add_callback(MessageAddedEvent, after_save)
     return agent
+
+
+def _send_with_approval(ctx: Context):
+    @tool(name="send", description="Ask a person, then send.", context=True)
+    def send(tool_context: ToolContext) -> str:
+        act(ctx, "ask")  # tell the person that an answer is needed
+        tool_context.interrupt("approval", reason="Send it?")
+        return act(ctx, "send")
+
+    return send
+
+
+def _graph(ctx: Context, setup: str) -> Graph:
+    """a, then fast and slow side by side, then join. One agent for each node."""
+    builder = GraphBuilder()
+    for step in ("a", "fast", "slow", "join"):
+        worker = Agent(
+            model=ScriptedModel([[step]]), tools=[_tool(ctx, step)], callback_handler=None
+        )
+        builder.add_node(worker, step)
+
+    # In Python a Strands node runs when any parent finishes. The docs say to add
+    # a condition like this one to make it wait for all of them.
+    def both_done(state: GraphState, **kwargs: Any) -> bool:
+        return {"fast", "slow"} <= {node.node_id for node in state.completed_nodes}
+
+    builder.add_edge("a", "fast")
+    builder.add_edge("a", "slow")
+    builder.add_edge("fast", "join", condition=both_done)
+    builder.add_edge("slow", "join", condition=both_done)
+    builder.set_entry_point("a")
+    builder.set_session_manager(_session(ctx, setup))
+    graph = builder.build()
+
+    def after_save(event: AfterNodeCallEvent) -> None:
+        crash_if(ctx, event.node_id, "saved")
+
+    graph.hooks.add_callback(AfterNodeCallEvent, after_save)
+    return graph
 
 
 def _tool(ctx: Context, step: str):

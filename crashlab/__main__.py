@@ -1,26 +1,35 @@
-"""python -m crashlab: run the cases, save them, and print the table."""
+"""Run cases and save the results.
+
+python -m crashlab                                              every scenario
+python -m crashlab three_steps                                  one scenario
+python -m crashlab three_steps crewai-default c:after SIGKILL   one case
+Add --safe to any of these to switch on the safe action helper.
+"""
 
 import json
 import platform
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
-from crashlab.adapters import crewai_adapter, strands_adapter
-from crashlab.runner import run_cases
+from crashlab.cases import STEPS, grid
+from crashlab.runner import run_case, run_cases
 
 RESULTS = Path(__file__).parent.parent / "results"
-SETUPS = ["crewai-default", "crewai-all-events", "strands-file"]
-
-# Counts from the test on 27 December 2026, which this must reproduce.
-KNOWN = {
-    "crewai-default": {"a": 1, "b": 1, "c": 2},
-    "crewai-all-events": {"a": 2, "b": 2, "c": 2},
-    "strands-file": {"a": 1, "b": 1, "c": 2},
-}
 
 
-def save(name: str, cases: list[dict]) -> None:
+def show(case: dict[str, Any]) -> None:
+    counts = " ".join(f"{step}={n}" for step, n in case["counts"].items())
+    bad = {step: v for step, v in case["verdicts"].items() if v != "once"}
+    print(f"{case['setup']:24} {case['signal']:8} {case['crash_at']:17} {counts}  {bad or 'ok'}")
+
+
+def save(name: str, cases: list[dict[str, Any]]) -> None:
     """Every results file carries the exact versions that produced it."""
+    # Imported here because loading both frameworks takes several seconds.
+    from crashlab.adapters import crewai_adapter, strands_adapter
+
     data = {
         "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "python": platform.python_version(),
@@ -28,19 +37,24 @@ def save(name: str, cases: list[dict]) -> None:
         "versions": crewai_adapter.versions() | strands_adapter.versions(),
         "cases": cases,
     }
-    print(name, data["versions"], "python", data["python"])
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / f"{name}.json").write_text(json.dumps(data, indent=2) + "\n", "utf-8")
+    print(f"saved {name}: {len(cases)} cases, {data['versions']}")
 
 
-def main() -> None:
-    cases = run_cases([(setup, "three_steps", "c:after") for setup in SETUPS])
-    save("scenario1_known", cases)
-    for case in cases:
-        known = KNOWN[case["setup"]]
-        print(case["setup"], "got", case["counts"], "known", known,
-              "MATCH" if case["counts"] == known else "DIFFERENT", case["exit_codes"])
+def main(args: list[str]) -> None:
+    safe = "--safe" in args
+    args = [arg for arg in args if arg != "--safe"]
+    if len(args) == 4:
+        scenario, setup, crash_at, signal_name = args
+        show(run_case(setup, scenario, crash_at, signal_name, safe))
+        return
+    for scenario in args or STEPS:
+        cases = run_cases(grid(scenario, safe), safe)
+        for case in cases:
+            show(case)
+        save(f"{scenario}_safe" if safe else scenario, cases)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

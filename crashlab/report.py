@@ -1,4 +1,4 @@
-"""Build docs/index.html and the README's numbers from the files in results/.
+"""Build docs/index.html and the numbers in README.md and drafts/ from results/.
 
 python -m crashlab.report
 
@@ -220,7 +220,7 @@ BLOCKS = {
 }
 
 
-def fill_readme(text: str) -> str:
+def fill_blocks(text: str) -> str:
     """Replace what is between <!-- name --> and <!-- /name --> markers."""
     for name, build in BLOCKS.items():
         block = f"<!-- {name} -->\n{build()}\n<!-- /{name} -->"
@@ -231,9 +231,8 @@ def fill_readme(text: str) -> str:
 def main() -> None:
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "index.html").write_text(page(), "utf-8", newline="\n")
-    readme = ROOT / "README.md"
-    if readme.exists():
-        readme.write_text(fill_readme(readme.read_text("utf-8")), "utf-8", newline="\n")
+    for path in [ROOT / "README.md", *(ROOT / "drafts").glob("*.md")]:
+        path.write_text(fill_blocks(path.read_text("utf-8")), "utf-8", newline="\n")
     print(readme_grid())
 
 

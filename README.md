@@ -71,8 +71,8 @@ gap, by accepting the key and refusing duplicates.
 ### CrewAI can get stuck on SIGTERM
 
 If `SIGTERM` arrives while the main thread is starting a worker thread, CrewAI's signal handler needs a
-lock that its own thread already holds. The process then ignores further `SIGTERM`s until it gets
-`SIGKILL`. This test sends the signal at that worst moment on purpose, so these are not everyday rates.
+lock that its own thread already holds. The checkpoint is saved, but the process never exits and ignores
+further `SIGTERM`s until it gets `SIGKILL`. This test sends the signal at that worst moment on purpose, so these are not everyday rates.
 
 <!-- hang -->
 __

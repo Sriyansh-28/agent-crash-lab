@@ -22,7 +22,8 @@ RESULTS = Path(__file__).parent.parent / "results"
 def show(case: dict[str, Any]) -> None:
     counts = " ".join(f"{step}={n}" for step, n in case["counts"].items())
     bad = {step: v for step, v in case["verdicts"].items() if v != "once"}
-    print(f"{case['setup']:24} {case['signal']:8} {case['crash_at']:17} {counts}  {bad or 'ok'}")
+    print(f"{case['setup']:24} {case['signal']:8} {case['crash_at']:17} {counts}  {bad or 'ok'}"
+          + ("  HUNG" if case["hung"] else ""))
 
 
 def save(name: str, cases: list[dict[str, Any]]) -> None:

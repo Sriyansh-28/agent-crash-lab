@@ -14,7 +14,9 @@ from crashlab.cases import STEPS, Case, documented_steps
 from crashlab.ledger import Ledger
 from crashlab.verdict import verdicts
 
-TIMEOUT_SECONDS = 120
+# A child that is still alive after this long is stuck. It gets SIGKILL, as
+# Kubernetes does 30 seconds after a SIGTERM that did not work.
+HANG_SECONDS = 30
 WORKERS = 4  # cases at once; each child needs a few hundred MB of memory
 
 
@@ -35,11 +37,12 @@ def run_case(
     steps = STEPS[scenario]
     with tempfile.TemporaryDirectory() as folder:
         ledger = Ledger(Path(folder) / "ledger.db")
-        exit_codes = []
+        exit_codes, hung = [], False
         for attempt, point in enumerate([*crash_at.split("+"), ""]):
             crash = {"CRASH_AT": point, "CRASH_SIGNAL": signal_name, "SAFE": "1" if safe else ""}
-            child = _child(folder, ledger, run_id, attempt, setup, scenario, crash)
+            child, stuck = _child(folder, ledger, run_id, attempt, setup, scenario, crash)
             exit_codes.append(child.returncode)
+            hung = hung or stuck
             if point and signal_name == "SIGKILL" and child.returncode != -signal.SIGKILL:
                 raise RuntimeError(f"{setup} was not killed at {point}:\n{child.stderr[-2000:]}")
         counts = ledger.counts(run_id)
@@ -52,6 +55,7 @@ def run_case(
             "counts": {step: counts.get(step, 0) for step in steps},
             "verdicts": verdicts(ledger, run_id, steps, documented_steps(setup, scenario)),
             "exit_codes": exit_codes,
+            "hung": hung,
             "resume_error": child.stderr[-500:] if child.returncode else "",
         }
         ledger.close()
@@ -61,7 +65,8 @@ def run_case(
 def _child(
     folder: str, ledger: Ledger, run_id: str, attempt: int,
     setup: str, scenario: str, crash: dict[str, str],
-) -> subprocess.CompletedProcess[str]:
+) -> tuple[subprocess.CompletedProcess[str], bool]:
+    """Run one child process. The bool says whether it got stuck."""
     env = os.environ | crash | {
         "RUN_ID": run_id,
         "ATTEMPT": str(attempt),
@@ -72,9 +77,16 @@ def _child(
         "CREWAI_TRACING_ENABLED": "false",
         "OTEL_SDK_DISABLED": "true",
     }
-    done = subprocess.run(
-        [sys.executable, "-m", "crashlab.child", setup, scenario],
-        env=env, capture_output=True, text=True, timeout=TIMEOUT_SECONDS,
+    command = [sys.executable, "-m", "crashlab.child", setup, scenario]
+    child = subprocess.Popen(
+        command, env=env, text=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE
     )
-    ledger.record_exit(run_id, attempt, done.returncode)
-    return done
+    stuck = False
+    try:
+        _, errors = child.communicate(timeout=HANG_SECONDS)
+    except subprocess.TimeoutExpired:
+        stuck = True
+        child.kill()
+        _, errors = child.communicate()
+    ledger.record_exit(run_id, attempt, child.returncode)
+    return subprocess.CompletedProcess(command, child.returncode, stderr=errors), stuck

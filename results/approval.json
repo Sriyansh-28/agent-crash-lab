@@ -1,0 +1,1667 @@
+{
+  "time": "2026-12-27T20:34:37+00:00",
+  "python": "3.12.16",
+  "system": "Linux 6.18.58.1-microsoft-standard-WSL2",
+  "versions": {
+    "crewai": "1.15.55",
+    "strands-agents": "1.71.0"
+  },
+  "cases": [
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "draft:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "draft:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "draft:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "ask:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "ask:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "repeated",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "ask:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "send:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "send:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 1,
+        "send": 2
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "once",
+        "send": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "send:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "draft:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "draft:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "draft:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "ask:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "repeated",
+        "send": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "ask:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "repeated",
+        "send": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "ask:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "send:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 1,
+        "send": 2
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "once",
+        "send": "repeated"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "send:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 1,
+        "send": 2
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "once",
+        "send": "repeated"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "approval",
+      "crash_at": "send:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "draft:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "draft:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "draft:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "ask:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "ask:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "repeated",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "ask:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "send:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "repeated",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "send:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 2
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "repeated",
+        "send": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "send:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 2
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "repeated",
+        "send": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "draft:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "draft:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "draft:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "ask:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "repeated",
+        "send": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "ask:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "repeated",
+        "send": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "ask:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 1,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "once",
+        "send": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "send:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 2
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "repeated",
+        "send": "repeated"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "send:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 2
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "repeated",
+        "send": "repeated"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "approval",
+      "crash_at": "send:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 2
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "repeated",
+        "send": "repeated"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "draft:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "draft:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "draft:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "ask:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "ask:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 3,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "ask:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "send:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 3,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "send:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 3,
+        "send": 2
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "send:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "draft:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "draft:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "draft:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "ask:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "ask:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 3,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "ask:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "send:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 3,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "send:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 3,
+        "send": 2
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "repeated"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "approval",
+      "crash_at": "send:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "draft:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "draft:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "draft:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "ask:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "ask:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 3,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "ask:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "send:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 3,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "send:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 3,
+        "send": 2
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "send:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 3,
+        "send": 2
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "draft:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "draft:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "draft:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "ask:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "ask:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 2,
+        "ask": 3,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "repeated",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "ask:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 2,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "send:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 3,
+        "send": 1
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "send:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 3,
+        "send": 2
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "repeated"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "approval",
+      "crash_at": "send:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "draft": 1,
+        "ask": 3,
+        "send": 2
+      },
+      "verdicts": {
+        "draft": "once",
+        "ask": "documented",
+        "send": "repeated"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    }
+  ]
+}

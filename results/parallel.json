@@ -1,0 +1,2411 @@
+{
+  "time": "2026-12-27T20:31:30+00:00",
+  "python": "3.12.16",
+  "system": "Linux 6.18.58.1-microsoft-standard-WSL2",
+  "versions": {
+    "crewai": "1.15.55",
+    "strands-agents": "1.71.0"
+  },
+  "cases": [
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "a:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "a:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "a:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "fast:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "fast:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 2,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "repeated",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "fast:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "slow:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "slow:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "slow:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "join:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "join:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "join:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "a:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "a:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "a:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "fast:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 2,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "fast:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 2,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "fast:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "slow:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "slow:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "slow:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "join:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "join:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "parallel",
+      "crash_at": "join:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "a:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "a:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "a:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "fast:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "fast:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "fast:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "slow:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "slow:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "slow:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "join:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "join:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "join:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "a:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "a:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "a:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "fast:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "fast:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "fast:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "slow:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "slow:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "slow:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "join:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "join:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "parallel",
+      "crash_at": "join:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "a:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "a:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "a:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "fast:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "fast:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 2,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "repeated",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "fast:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "slow:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "slow:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "slow:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "join:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "join:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "join:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "a:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "a:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "a:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "fast:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "fast:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 2,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "repeated",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "fast:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "slow:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "slow:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "slow:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "join:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "join:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "parallel",
+      "crash_at": "join:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "a:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "a:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "a:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "fast:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "fast:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 2,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "repeated",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "fast:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "slow:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "slow:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "slow:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "join:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "join:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "join:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "a:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "a:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "a:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "fast:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "fast:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 2,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "repeated",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "fast:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "slow:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "slow:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 2,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "repeated",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "slow:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "join:before",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "once"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "join:after",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "fast": 1,
+        "slow": 1,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "once",
+        "fast": "once",
+        "slow": "once",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-snapshot",
+      "scenario": "parallel",
+      "crash_at": "join:saved",
+      "signal": "SIGTERM",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "fast": 2,
+        "slow": 2,
+        "join": 2
+      },
+      "verdicts": {
+        "a": "repeated",
+        "fast": "repeated",
+        "slow": "repeated",
+        "join": "repeated"
+      },
+      "exit_codes": [
+        -15,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    }
+  ]
+}

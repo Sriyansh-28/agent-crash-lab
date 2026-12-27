@@ -1,0 +1,59 @@
+{
+  "time": "2026-12-27T19:49:47+00:00",
+  "python": "3.12.3",
+  "system": "Linux 6.18.58.1-microsoft-standard-WSL2",
+  "versions": {
+    "crewai": "1.15.55",
+    "strands-agents": "1.71.0"
+  },
+  "cases": [
+    {
+      "setup": "crewai-default",
+      "scenario": "three_steps",
+      "crash_at": "c:after",
+      "signal": "SIGKILL",
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 2
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "three_steps",
+      "crash_at": "c:after",
+      "signal": "SIGKILL",
+      "counts": {
+        "a": 2,
+        "b": 2,
+        "c": 2
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "resume_error": ""
+    },
+    {
+      "setup": "strands-file",
+      "scenario": "three_steps",
+      "crash_at": "c:after",
+      "signal": "SIGKILL",
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 2
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "resume_error": ""
+    }
+  ]
+}

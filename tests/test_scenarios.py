@@ -15,11 +15,15 @@ EXPECTED = {
         "a": 1, "fast": 1, "slow": 2, "join": 1},
     ("strands-file", "parallel", "slow:after", "SIGKILL"): {
         "a": 1, "fast": 1, "slow": 2, "join": 1},
+    ("strands-file", "parallel", "fast:saved", "SIGKILL"): {
+        "a": 1, "fast": 1, "slow": 1, "join": 1},
     ("crewai-default", "crew_tools", "b:after", "SIGKILL"): {"a": 1, "b": 2, "c": 1},
     # The fast tool had finished, but its result is saved only with the slow one.
     ("strands-file", "two_tools", "slow:before", "SIGKILL"): {"fast": 2, "slow": 1},
     ("crewai-default", "approval", "ask:saved", "SIGKILL"): {"draft": 1, "ask": 1, "send": 1},
     ("strands-file", "approval", "ask:saved", "SIGKILL"): {"draft": 1, "ask": 2, "send": 1},
+    ("crewai-all-events", "approval", "ask:before", "SIGKILL"): {"draft": 2, "ask": 1, "send": 1},
+    ("strands-file", "approval", "send:saved", "SIGKILL"): {"draft": 1, "ask": 2, "send": 1},
     ("strands-file", "killed_twice", "b:after+b:after", "SIGKILL"): {"a": 1, "b": 3, "c": 1},
     ("crewai-default-sqlite", "storage", "c:after", "SIGKILL"): {"a": 1, "b": 1, "c": 2},
 }
@@ -34,6 +38,10 @@ def results() -> dict[tuple[str, ...], dict]:
 @pytest.mark.parametrize("case", EXPECTED, ids="-".join)
 def test_counts(case: tuple[str, ...], results: dict) -> None:
     assert results[case]["counts"] == EXPECTED[case]
+
+
+def test_every_resume_finished(results: dict) -> None:
+    assert [case for case, result in results.items() if result["resume_error"]] == []
 
 
 def test_documented_repeat_is_not_called_a_bug(results: dict) -> None:

@@ -54,7 +54,7 @@ def resume(ctx: Context, setup: str, scenario: str) -> None:
     if scenario == "approval" and _pending_store(ctx).load_pending_feedback(ctx.run_id):
         # Paused flows have their own way to resume, which does not use checkpoints.
         _crash_after_save(ctx)
-        _approve(ctx, _config(ctx, setup))
+        _approve(ctx, _config(ctx, setup), ctx.run_id)
         return
     newest = newest_checkpoint(ctx.state_dir, setup)
     if newest is None:
@@ -189,12 +189,13 @@ def _finish_approval(ctx: Context, config: CheckpointConfig, result: Any) -> Non
     """If the flow paused, wait for the person. They always say yes."""
     if isinstance(result, HumanFeedbackPending):
         crash_if(ctx, "ask", "saved")  # killed while waiting
-        _approve(ctx, config)
+        # A flow restored from a checkpoint can have a new id, so use the one it gives.
+        _approve(ctx, config, result.context.flow_id)
 
 
-def _approve(ctx: Context, config: CheckpointConfig) -> None:
+def _approve(ctx: Context, config: CheckpointConfig, flow_id: str) -> None:
     store = _pending_store(ctx)
-    _approval(ctx).from_pending(ctx.run_id, store, checkpoint=config).resume("yes")
+    _approval(ctx).from_pending(flow_id, store, checkpoint=config).resume("yes")
 
 
 # A checkpoint stores a tool as the import path of its function, so these have to

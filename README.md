@@ -121,7 +121,8 @@ A step can be killed at three points:
 
 - `before`: the action has not happened;
 - `after`: the action happened, but the framework has not saved that yet;
-- `saved`: the framework has saved it.
+- `saved`: the framework has done whatever saving it does for that step. With `strands-snapshot` that is
+  nothing until the whole call ends.
 
 Verdicts come from the ledger only: `once`, `repeated`, `lost`, `resume_failed`, or `documented` when the
 framework's docs say that the step may run again.
@@ -165,6 +166,6 @@ kill during the resume, and a test of whether the message a model sees after a c
   worker still finishes its action while the main thread is already shutting down.
 - **The helper shares its database with the ledger.** In real use the outside system and the key store
   are separate, which is exactly why the `gap` case exists.
-- The grid ran on one laptop, in Linux under WSL 2. LangGraph is not covered yet.
+- The grid ran on one laptop, in Docker under WSL 2. LangGraph is not covered yet.
 
 Exact versions are pinned in [requirements.txt](requirements.txt) and printed in every results file.

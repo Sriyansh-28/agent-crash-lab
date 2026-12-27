@@ -7,6 +7,7 @@ from typing import Any
 
 from strands import Agent, ToolContext, tool
 from strands.hooks import AfterNodeCallEvent, MessageAddedEvent
+from strands.hooks.registry import HookOrder
 from strands.multiagent import GraphBuilder
 from strands.multiagent.graph import Graph, GraphState
 from strands.session import SessionManager, SnapshotSessionManager
@@ -58,7 +59,12 @@ def _answer(ctx: Context, setup: str, result: Any) -> None:
         crash_if(ctx, "ask", "saved")  # killed while waiting
     ids = json.loads(_requests(ctx).read_text())
     answers = [{"interruptResponse": {"interruptId": i, "response": "yes"}} for i in ids]
-    _build(ctx, setup, "approval")(answers)
+    try:
+        _build(ctx, setup, "approval")(answers)
+    except ValueError:
+        # Strands refuses an answer it has already used: the crash came after the
+        # approved step was saved, so only the rest of the task is left.
+        _build(ctx, setup, "approval")("Continue.")
 
 
 def _build(ctx: Context, setup: str, scenario: str) -> Agent | Graph:
@@ -133,7 +139,9 @@ def _graph(ctx: Context, setup: str) -> Graph:
     def after_save(event: AfterNodeCallEvent) -> None:
         crash_if(ctx, event.node_id, "saved")
 
-    graph.hooks.add_callback(AfterNodeCallEvent, after_save)
+    # "After" events run their hooks in reverse, so the order has to be set for
+    # this to come after the session manager's save.
+    graph.hooks.add_callback(AfterNodeCallEvent, after_save, order=HookOrder.SDK_LAST)
     return graph
 
 

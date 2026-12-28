@@ -160,7 +160,9 @@ None of the basic findings here are my discovery.
 - [Strands' chaos testing](https://strandsagents.com/docs/user-guide/evals-sdk/chaos_testing/) fakes tool
   failures without killing the process.
 - [crewAI issue 9839](https://github.com/crewAIInc/crewAI/issues/9839) reported the `on_events=["*"]`
-  repeats, and [PR 9844](https://github.com/crewAIInc/crewAI/pull/9844) proposes a fix.
+  repeats. [PR 9844](https://github.com/crewAIInc/crewAI/pull/9844) and
+  [PR 10015](https://github.com/crewAIInc/crewAI/pull/10015) each propose a fix. I tested only the change
+  in PR 9844, on one flow: [results](drafts/3-crewai-pr-9844-test-results.md).
 - [crewAI issue 8441](https://github.com/crewAIInc/crewAI/issues/8441) reported that steps finished before
   a human approval are forgotten, and [PR 8461](https://github.com/crewAIInc/crewAI/pull/8461) proposes a fix.
 - [Strands issue 5011](https://github.com/strands-agents/harness-sdk/issues/5011) reported finished tools

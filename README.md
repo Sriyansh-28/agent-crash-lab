@@ -164,6 +164,9 @@ kill during the resume, and a test of whether the message a model sees after a c
   order, so they do not show what happens when two branches finish at the same moment.
 - **`SIGTERM` results depend on timing.** Python cannot stop a worker thread, so after `SIGTERM` CrewAI's
   worker still finishes its action while the main thread is already shutting down.
+- **A finished Strands graph starts over.** If the process dies just after the last node is saved, the
+  graph counts as finished, so asking it to continue runs every node again. The code that does this says
+  it is meant to allow a new run. Check whether the graph had finished before you resume it.
 - **The helper shares its database with the ledger.** In real use the outside system and the key store
   are separate, which is exactly why the `gap` case exists.
 - The grid ran on one laptop, in Docker under WSL 2. LangGraph is not covered yet.

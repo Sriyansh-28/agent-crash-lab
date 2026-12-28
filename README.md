@@ -1,7 +1,7 @@
 # agent-crash-lab
 
 <!-- headline -->
-**When a process was killed right after an action, the resumed run did that action again in 10 of 10 cases.**
+**When a process was killed right after an action, the resumed run did that action again in 51 of 51 cases.**
 <!-- /headline -->
 
 This repo kills an AI agent's process in the middle of a task, restarts it with the framework's own
@@ -24,13 +24,13 @@ using `SIGKILL`. Repeats that the documentation describes are not counted as wro
 <!-- grid -->
 | Scenario | crewai-default | crewai-all-events | crewai-sigterm | strands-file | strands-snapshot | crewai-default-sqlite | crewai-all-events-sqlite |
 |---|---|---|---|---|---|---|---|
-| 1. Three steps in a row | __ | __ | __ | __ | __ |  |  |
-| 2. Two parallel branches that join | __ | __ |  | __ | __ |  |  |
+| 1. Three steps in a row | 3 of 9 | 8 of 9 | 3 of 9 | 3 of 9 | 8 of 9 |  |  |
+| 2. Two parallel branches that join | 4 of 12 | 11 of 12 |  | 5 of 12 | 5 of 12 |  |  |
 | 3. A Crew with three tasks, each using a tool | 3 of 9 | 3 of 9 |  |  |  |  |  |
 | 4. One Strands turn that calls two tools at once |  |  |  | 3 of 6 | 5 of 6 |  |  |
-| 5. Paused for human approval | __ | __ |  | __ | __ |  |  |
-| 6. Killed twice: in the first run, then in the resume | __ | __ |  | __ | __ |  |  |
-| 7. CrewAI: JSON storage against SQLite storage | __ | __ |  |  |  | __ | __ |
+| 5. Paused for human approval | 5 of 9 | 7 of 9 |  | 2 of 9 | 6 of 9 |  |  |
+| 6. Killed twice: in the first run, then in the resume | 6 of 10 | 10 of 10 |  | 6 of 10 | 10 of 10 |  |  |
+| 7. CrewAI: JSON storage against SQLite storage | 3 of 9 | 8 of 9 |  |  |  | 3 of 9 | 8 of 9 |
 <!-- /grid -->
 
 The [results page](docs/index.html) shows every single run, including the `SIGTERM` ones, with the
@@ -45,7 +45,7 @@ What the setups are:
 | `crewai-sigterm` | The default, plus a checkpoint when `SIGTERM` arrives |
 | `strands-file` | `FileSessionManager`, which is deprecated but still works |
 | `strands-snapshot` | `SnapshotSessionManager`, the recommended one, with its default of saving when the whole call ends |
-| `...-sqlite` | The same CrewAI setup, storing checkpoints in SQLite instead of JSON files |
+| `...-sqlite` | The same CrewAI setup, storing checkpoints in SQLite instead of JSON files. The counts were the same at every kill point |
 
 ### With the safe action helper
 
@@ -55,18 +55,21 @@ This table counts runs with any repeated step.
 <!-- helper -->
 | Killed | Without the helper | With the helper |
 |---|---|---|
-| before | 10 of 20 | __ |
-| after | 20 of 20 | __ |
-| saved | 4 of 20 | __ |
-| gap |  |  |
+| before | 61 of 118 | 0 of 118 |
+| after | 118 of 118 | 0 of 118 |
+| saved | 53 of 118 | 0 of 118 |
+| gap |  | 89 of 118 |
 
-It adds __ ms to an action (median).
+It adds 2.24 ms to an action (median).
 <!-- /helper -->
 
 The `gap` row is the case the helper **cannot** solve: the process dies after the outside action but
 before the key is saved. The next process finds no key, so it acts again. Saving the key first only
 swaps the problem, because a crash would then lose the action. Only the outside system can close this
 gap, by accepting the key and refusing duplicates.
+
+The `gap` runs without a repeat are CrewAI runs under `SIGTERM`, where the worker thread keeps going long
+enough to save the key.
 
 ### CrewAI can get stuck on SIGTERM
 
@@ -75,7 +78,11 @@ lock that its own thread already holds. The checkpoint is saved, but the process
 further `SIGTERM`s until it gets `SIGKILL`. This test sends the signal at that worst moment on purpose, so these are not everyday rates.
 
 <!-- hang -->
-__
+| Setup | Stuck until SIGKILL |
+|---|---|
+| crewai-default | 0 of 20 |
+| crewai-sigterm | 5 of 20 |
+| crewai-all-events | 2 of 20 |
 <!-- /hang -->
 
 ## Run it
@@ -159,7 +166,8 @@ kill during the resume, and a test of whether the message a model sees after a c
   always retries a failed step. Real models may not. Only the wording test uses real models, and only
   two small ones, on one kind of task.
 - **The wording test starts from a rebuilt conversation**, not from a real crash. It uses the same
-  Strands code that repairs a conversation after one.
+  Strands code that repairs a conversation after one. In every trial the action really had happened, so it
+  does not show whether the new wording makes a model skip an action that never did.
 - **Each grid cell is one run**, not a rate. The parallel scenarios use a two-second delay to fix the
   order, so they do not show what happens when two branches finish at the same moment.
 - **`SIGTERM` results depend on timing.** Python cannot stop a worker thread, so after `SIGTERM` CrewAI's

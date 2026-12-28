@@ -161,23 +161,28 @@ def readme_grid() -> str:
     return "\n".join(lines)
 
 
-def killed_step_repeated(cases: list[dict[str, Any]]) -> str:
-    hits = sum(case["counts"][case["crash_at"].split(":")[0]] > 1 for case in cases)
-    return f"{hits} of {len(cases)}" if cases else "__"
+def killed_step(case: dict[str, Any]) -> str:
+    return case["crash_at"].split(":")[0]
 
 
 def headline() -> str:
-    """Single SIGKILL right after an action, over every setup and scenario."""
-    single = [name for name in STEPS if name not in ("killed_twice", "storage")]
+    """One SIGKILL right after an action, over every setup and scenario.
+
+    Steps that the docs say may run again are left out.
+    """
     cases = [
         case
-        for name in single
+        for name in STEPS
+        if name not in ("killed_twice", "storage")
         for case in load_cases(name)
-        if case["signal"] == "SIGKILL" and case["crash_at"].endswith(":after")
+        if case["signal"] == "SIGKILL"
+        and case["crash_at"].endswith(":after")
+        and case["verdicts"][killed_step(case)] != "documented"
     ]
+    hits = sum(case["counts"][killed_step(case)] > 1 for case in cases)
     return (
         "**When a process was killed right after an action, the resumed run did that action "
-        f"again in {killed_step_repeated(cases)} cases.**"
+        f"again in {f'{hits} of {len(cases)}' if cases else '__'} cases.**"
     )
 
 

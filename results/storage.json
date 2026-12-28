@@ -1,0 +1,839 @@
+{
+  "time": "2026-12-28T03:50:38+00:00",
+  "python": "3.12.16",
+  "system": "Linux 6.18.58.1-microsoft-standard-WSL2",
+  "versions": {
+    "crewai": "1.15.55",
+    "strands-agents": "1.71.0"
+  },
+  "cases": [
+    {
+      "setup": "crewai-default",
+      "scenario": "storage",
+      "crash_at": "a:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "storage",
+      "crash_at": "a:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "storage",
+      "crash_at": "a:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "storage",
+      "crash_at": "b:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "storage",
+      "crash_at": "b:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 2,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "repeated",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "storage",
+      "crash_at": "b:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "storage",
+      "crash_at": "c:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "storage",
+      "crash_at": "c:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 2
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default",
+      "scenario": "storage",
+      "crash_at": "c:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default-sqlite",
+      "scenario": "storage",
+      "crash_at": "a:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default-sqlite",
+      "scenario": "storage",
+      "crash_at": "a:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default-sqlite",
+      "scenario": "storage",
+      "crash_at": "a:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default-sqlite",
+      "scenario": "storage",
+      "crash_at": "b:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default-sqlite",
+      "scenario": "storage",
+      "crash_at": "b:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 2,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "repeated",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default-sqlite",
+      "scenario": "storage",
+      "crash_at": "b:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default-sqlite",
+      "scenario": "storage",
+      "crash_at": "c:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default-sqlite",
+      "scenario": "storage",
+      "crash_at": "c:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 2
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-default-sqlite",
+      "scenario": "storage",
+      "crash_at": "c:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "storage",
+      "crash_at": "a:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "storage",
+      "crash_at": "a:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "storage",
+      "crash_at": "a:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "storage",
+      "crash_at": "b:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "storage",
+      "crash_at": "b:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 2,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "repeated",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "storage",
+      "crash_at": "b:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 2,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "repeated",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "storage",
+      "crash_at": "c:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 2,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "repeated",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "storage",
+      "crash_at": "c:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 2,
+        "c": 2
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "repeated",
+        "c": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events",
+      "scenario": "storage",
+      "crash_at": "c:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 2,
+        "c": 2
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "repeated",
+        "c": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events-sqlite",
+      "scenario": "storage",
+      "crash_at": "a:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "once",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events-sqlite",
+      "scenario": "storage",
+      "crash_at": "a:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events-sqlite",
+      "scenario": "storage",
+      "crash_at": "a:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events-sqlite",
+      "scenario": "storage",
+      "crash_at": "b:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 1,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "once",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events-sqlite",
+      "scenario": "storage",
+      "crash_at": "b:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 2,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "repeated",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events-sqlite",
+      "scenario": "storage",
+      "crash_at": "b:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 2,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "repeated",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events-sqlite",
+      "scenario": "storage",
+      "crash_at": "c:before",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 2,
+        "c": 1
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "repeated",
+        "c": "once"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events-sqlite",
+      "scenario": "storage",
+      "crash_at": "c:after",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 2,
+        "c": 2
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "repeated",
+        "c": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    },
+    {
+      "setup": "crewai-all-events-sqlite",
+      "scenario": "storage",
+      "crash_at": "c:saved",
+      "signal": "SIGKILL",
+      "safe": false,
+      "counts": {
+        "a": 2,
+        "b": 2,
+        "c": 2
+      },
+      "verdicts": {
+        "a": "repeated",
+        "b": "repeated",
+        "c": "repeated"
+      },
+      "exit_codes": [
+        -9,
+        0
+      ],
+      "hung": false,
+      "resume_error": ""
+    }
+  ]
+}

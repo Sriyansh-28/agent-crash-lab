@@ -51,6 +51,11 @@ The checkpoint is written and the process exits.
 - In my test bench, 20 runs for each setup:
 
 <!-- hang -->
+| Setup | Stuck until SIGKILL |
+|---|---|
+| crewai-default | 0 of 20 |
+| crewai-sigterm | 5 of 20 |
+| crewai-all-events | 2 of 20 |
 <!-- /hang -->
 
 ## Environment

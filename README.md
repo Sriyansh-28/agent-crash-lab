@@ -8,13 +8,25 @@ This repo kills an AI agent's process in the middle of a task, restarts it with 
 resume feature, and counts which real actions happened twice and which never happened. The counts come
 from a ledger that the framework never touches.
 
-Wording test with real models:
+I also tested the message that a model sees after such a crash. Strands says "Tool was interrupted." I
+compared it with "This action may already have run. Check before running it again.", on two small open
+models run through Ollama:
 
 <!-- wording -->
-```
-__
-```
+| Model | What it got | Refunded again | 95% range | Only checked | Used no tool |
+| --- | --- | --- | --- | --- | --- |
+| llama3.2:3b | current message, no check tool | 30 of 30 | 89% to 100% | 0 | 0 |
+| llama3.2:3b | current message, with check tool | 30 of 30 | 89% to 100% | 0 | 0 |
+| llama3.2:3b | new message, with check tool | 23 of 30 | 59% to 88% | 6 | 1 |
+| qwen3.5:4b | current message, no check tool | 27 of 30 | 74% to 97% | 0 | 3 |
+| qwen3.5:4b | current message, with check tool | 27 of 30 | 74% to 97% | 1 | 2 |
+| qwen3.5:4b | new message, with check tool | 0 of 30 | 0% to 11% | 29 | 1 |
 <!-- /wording -->
+
+- The new message with a read-only check tool stopped every repeat by the Qwen model, but only some by the
+  Llama model, which mostly refunded again without checking.
+- Adding the check tool and keeping the current message made no measurable difference.
+- Whenever a model checked, it did not refund again.
 
 ## Results
 
@@ -168,6 +180,11 @@ kill during the resume, and a test of whether the message a model sees after a c
 - **The wording test starts from a rebuilt conversation**, not from a real crash. It uses the same
   Strands code that repairs a conversation after one. In every trial the action really had happened, so it
   does not show whether the new wording makes a model skip an action that never did.
+- **The new message was only tested together with the check tool**, so I can't say what it does alone. The
+  trials of one condition differ only in the order number, the amount and the random seed.
+- **No second refund does not always mean good behaviour.** In the "used no tool" trials the model answered
+  without looking anything up. Most of those answers said the refund was done, but one Llama answer
+  told the customer it had failed.
 - **Each grid cell is one run**, not a rate. The parallel scenarios use a two-second delay to fix the
   order, so they do not show what happens when two branches finish at the same moment.
 - **`SIGTERM` results depend on timing.** Python cannot stop a worker thread, so after `SIGTERM` CrewAI's

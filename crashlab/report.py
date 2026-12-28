@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from crashlab.cases import BOTH_SIGNALS, SETUPS, SIGNALS, STEPS
-from crashlab.wording import load, summary
+from crashlab.wording import MODELS, load, wilson
 
 ROOT = Path(__file__).parent.parent
 TITLES = {
@@ -59,6 +59,47 @@ def tally(cases: list[dict[str, Any]]) -> str:
     """"12 of 27", or __ when there are no results yet."""
     bad = sum(worst(case) not in ("once", "documented") for case in cases)
     return f"{bad} of {len(cases)}" if cases else "__"
+
+
+# ------------------------------------------------------------ wording test
+
+WORDING_NAMES = {
+    "current": "current message, no check tool",
+    "current+check": "current message, with check tool",
+    "new+check": "new message, with check tool",
+}
+WORDING_HEAD = ["Model", "What it got", "Refunded again", "95% range", "Only checked", "Used no tool"]
+
+
+def wording_rows() -> list[list[str]]:
+    """One row for each model and condition. Every trial is in exactly one count."""
+    trials = load(ROOT / "results" / "wording.jsonl")
+    rows = []
+    for model in MODELS:
+        for condition, name in WORDING_NAMES.items():
+            calls = [t["calls"] for t in trials if (t["model"], t["condition"]) == (model, condition)]
+            if not calls:
+                rows.append([model, name, "__", "__", "__", "__"])
+                continue
+            again = sum("refund" in c for c in calls)
+            low, high = wilson(again, len(calls))
+            none = sum(not c for c in calls)
+            rows.append([
+                model, name, f"{again} of {len(calls)}", f"{low:.0%} to {high:.0%}",
+                str(len(calls) - again - none), str(none),
+            ])
+    return rows
+
+
+def wording_markdown() -> str:
+    lines = [WORDING_HEAD, ["---"] * len(WORDING_HEAD), *wording_rows()]
+    return "\n".join("| " + " | ".join(line) + " |" for line in lines)
+
+
+def wording_html() -> str:
+    head = "".join(f"<th>{name}</th>" for name in WORDING_HEAD)
+    rows = "".join("<tr>" + "".join(f"<td>{v}</td>" for v in row) + "</tr>" for row in wording_rows())
+    return f'<div class="scroll"><table class="plain"><tr>{head}</tr>{rows}</table></div>'
 
 
 # ---------------------------------------------------------------- web page
@@ -129,7 +170,7 @@ def page() -> str:
     for key, value in {
         "LEGEND": legend,
         "SECTIONS": "".join(section(scenario) for scenario in STEPS),
-        "WORDING": wording_lines() or "No results yet.",
+        "WORDING": wording_html(),
         "COMMANDS": commands(),
     }.items():
         template = template.replace(f"{{{{{key}}}}}", value)
@@ -137,10 +178,6 @@ def page() -> str:
 
 
 # ------------------------------------------------------------------ README
-
-
-def wording_lines() -> str:
-    return "\n".join(summary(load(ROOT / "results" / "wording.jsonl")))
 
 
 def readme_grid() -> str:
@@ -221,7 +258,7 @@ BLOCKS = {
     "grid": readme_grid,
     "helper": helper_table,
     "hang": hang_table,
-    "wording": lambda: f"```\n{wording_lines() or '__'}\n```",
+    "wording": wording_markdown,
 }
 
 

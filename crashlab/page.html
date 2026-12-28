@@ -35,9 +35,10 @@ details { border-top: 1px solid var(--line); }
 ol { padding-left: 0; list-style: none; font-size: 14px; }
 ol li { border-top: 1px solid var(--line); padding: 8px 0; scroll-margin-top: 16px; }
 ol li:target { outline: 2px solid var(--ink); outline-offset: 4px; }
-code, pre { font: 13px/1.5 ui-monospace, Consolas, monospace; }
+.plain { table-layout: auto; min-width: 560px; font-size: 14px; }
+.plain td { border-top: 1px solid var(--line); padding: 8px 8px 8px 0; font-variant-numeric: tabular-nums; }
+code { font: 13px/1.5 ui-monospace, Consolas, monospace; }
 code { display: block; overflow-wrap: anywhere; color: var(--soft); }
-pre { overflow-x: auto; }
 </style>
 </head>
 <body>
@@ -50,7 +51,10 @@ reproduces it.</p>
 <ul class="legend">{{LEGEND}}</ul>
 {{SECTIONS}}
 <h2>Wording test with real models</h2>
-<pre>{{WORDING}}</pre>
+<p>Each trial starts just after a crash: the refund has happened, but its result was never saved. The current
+message is "Tool was interrupted." The new one is "This action may already have run. Check before running it
+again."</p>
+{{WORDING}}
 <h2>Every run and its command</h2>
 {{COMMANDS}}
 </body>

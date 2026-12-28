@@ -2,8 +2,9 @@
 
 import pytest
 
+from crashlab.report import ROOT, wording_rows
 from crashlab.scripted_model import ScriptedModel
-from crashlab.wording import CONDITIONS, CURRENT, run_trial, wilson
+from crashlab.wording import CONDITIONS, CURRENT, load, run_trial, wilson
 
 
 class CallsTool(ScriptedModel):
@@ -43,3 +44,17 @@ def test_wilson_matches_published_values() -> None:
     # 0 of 30 gives 0% to 11.4%, the usual reference value.
     assert wilson(0, 30) == pytest.approx((0.0, 0.1135), abs=1e-3)
     assert wilson(15, 30) == pytest.approx((0.3315, 0.6685), abs=1e-3)
+
+
+def test_every_trial_is_counted_once_in_the_report() -> None:
+    trials = load(ROOT / "results" / "wording.jsonl")
+    assert len({(t["model"], t["condition"], t["trial"]) for t in trials}) == len(trials)
+    counted = sum(int(again.split()[0]) + int(checked) + int(none)
+                  for _, _, again, _, checked, none in wording_rows())
+    assert counted == len(trials)
+
+
+def test_a_check_was_never_followed_by_a_refund() -> None:
+    """The README says so."""
+    for t in load(ROOT / "results" / "wording.jsonl"):
+        assert not ("check" in t["calls"] and "refund" in t["calls"])

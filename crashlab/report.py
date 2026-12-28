@@ -253,7 +253,18 @@ def hang_table() -> str:
     return "\n".join(lines) if cases else "__"
 
 
+def pr_9844_table() -> str:
+    """Counts at every kill point, without and with the change in crewAI PR 9844."""
+    before, after = load_cases("pr_9844_before"), load_cases("pr_9844_after")
+    lines = ["| Killed at | 1.15.55: a, b, c | With this change: a, b, c |", "|---|---|---|"]
+    for old, new in zip(before, after, strict=True):
+        counts = [", ".join(str(n) for n in case["counts"].values()) for case in (old, new)]
+        lines.append(f"| {old['crash_at'].replace(':', ' ')} | {counts[0]} | {counts[1]} |")
+    return "\n".join(lines) if before else "__"
+
+
 BLOCKS = {
+    "pr9844": pr_9844_table,
     "headline": headline,
     "grid": readme_grid,
     "helper": helper_table,

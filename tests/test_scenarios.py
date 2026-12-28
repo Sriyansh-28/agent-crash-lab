@@ -3,6 +3,7 @@
 import pytest
 
 from crashlab.cases import SETUPS, STEPS, grid
+from crashlab.report import load_cases
 from crashlab.runner import run_cases
 
 EXPECTED = {
@@ -52,3 +53,11 @@ def test_documented_repeat_is_not_called_a_bug(results: dict) -> None:
 def test_grid_covers_every_kill_point() -> None:
     assert SETUPS.keys() == STEPS.keys()
     assert len(grid("three_steps")) == 5 * 2 * 3 * 3  # setups, signals, steps, points
+
+
+def test_pr_9844_draft_matches_its_results() -> None:
+    """The draft says that only the step killed right after acting still repeats."""
+    for case in load_cases("pr_9844_after"):
+        step, point = case["crash_at"].split(":")
+        repeated = [s for s, n in case["counts"].items() if n != 1]
+        assert repeated == ([step] if point == "after" else [])

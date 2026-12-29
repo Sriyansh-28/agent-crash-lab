@@ -11,10 +11,10 @@ from crashlab.runner import run_cases
 WORDS = {
     "crewai-default": ('"type":"method_execution_started"', '"type":"method_execution_finished"'),
     "strands-file": ('"event": "BeforeToolCallEvent"', '"event": "AfterToolCallEvent"'),
-    "langgraph-default": ("'type': 'task',", "'type': 'task_result'"),
+    "langgraph-sync": ("'type': 'task',", "'type': 'task_result'"),
 }
 EXPECTED = {"crewai-default": {"a": 1, "b": 1, "c": 2}, "strands-file": {"a": 1, "b": 1, "c": 2},
-            "langgraph-default": {"a": 1, "b": 1, "c": 2}}
+            "langgraph-sync": {"a": 1, "b": 1, "c": 2}}
 
 
 @pytest.fixture(scope="module")

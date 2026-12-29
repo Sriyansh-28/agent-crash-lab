@@ -21,7 +21,10 @@ from crashlab.action import Context, act, crash_if
 
 # When LangGraph saves, for each setup we test.
 DURABILITY = {
-    "langgraph-default": "async",  # after each step, while the next one starts
+    # In the background while the next step starts, so a kill can beat the save and
+    # a finished step can run again.
+    "langgraph-default": "async",
+    "langgraph-sync": "sync",  # before the next step starts
     "langgraph-exit": "exit",  # only when the whole call ends
 }
 
@@ -50,20 +53,20 @@ def run(ctx: Context, setup: str, scenario: str) -> None:
     play(ctx, setup, _graph(ctx, scenario), {"done": []})
 
 
-def resume(ctx: Context, setup: str, scenario: str) -> None:
-    # None means "carry on from the last checkpoint".
-    play(ctx, setup, _graph(ctx, scenario), None)
+# play() resumes when it finds a checkpoint, so both attempts are started the same way.
+resume = run
 
 
-def play(ctx: Context, setup: str, graph: StateGraph, start: dict[str, Any] | None) -> None:
-    """Run the graph to the end, or resume it if start is None and something was saved."""
+def play(ctx: Context, setup: str, graph: StateGraph, start: dict[str, Any]) -> None:
+    """Run the graph from start, or resume it if an earlier attempt saved something."""
     app, saver = _compile(ctx, graph)
     config: Any = {"configurable": {"thread_id": ctx.run_id}}
-    if start is None and saver.get(config) is None:
-        # Killed before the first save, so a user can only start again.
-        start = {"done": []}
+    # None means "carry on from the last checkpoint". If the process was killed
+    # before the first save there is none, so a user can only start again.
+    saved = saver.get(config) is not None
     stream = app.stream(
-        start, config, stream_mode="debug", durability=DURABILITY[setup]  # type: ignore[arg-type]
+        None if saved else start, config,
+        stream_mode="debug", durability=DURABILITY[setup],  # type: ignore[arg-type]
     )
     for chunk in stream:
         if ctx.log:

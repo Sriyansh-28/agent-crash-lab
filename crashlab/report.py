@@ -202,12 +202,12 @@ def killed_step(case: dict[str, Any]) -> str:
     return case["crash_at"].split(":")[0]
 
 
-def headline() -> str:
+def headline_cases() -> list[dict[str, Any]]:
     """One SIGKILL right after an action, over every setup and scenario.
 
     Steps that the docs say may run again are left out.
     """
-    cases = [
+    return [
         case
         for name in STEPS
         if name not in ("killed_twice", "storage")
@@ -216,6 +216,10 @@ def headline() -> str:
         and case["crash_at"].endswith(":after")
         and case["verdicts"][killed_step(case)] != "documented"
     ]
+
+
+def headline() -> str:
+    cases = headline_cases()
     hits = sum(case["counts"][killed_step(case)] > 1 for case in cases)
     return (
         "**When a process was killed right after an action, the resumed run did that action "
@@ -225,6 +229,7 @@ def headline() -> str:
 
 def helper_table() -> str:
     lines = ["| Killed | Without the helper | With the helper |", "|---|---|---|"]
+    total = 0
     for point in ("before", "after", "saved", "gap"):
         row = []
         for safe in (False, True):
@@ -237,10 +242,17 @@ def helper_table() -> str:
             ]
             repeats = sum(max(case["counts"].values()) > 1 for case in cases)
             row.append(f"{repeats} of {len(cases)}" if cases else "" if point == "gap" else "__")
+            if point == "after" and not safe:
+                total = len(cases)
         lines.append(f"| {point} | {row[0]} | {row[1]} |")
     path = ROOT / "results" / "helper_time.json"
     added = json.loads(path.read_text("utf-8"))["added_ms"] if path.exists() else "__"
-    return "\n".join(lines) + f"\n\nIt adds {added} ms to an action (median)."
+    return "\n".join(lines) + (
+        f"\n\nWhy {total or '__'} here and {len(headline_cases()) or '__'} at the top: the top number counts "
+        "`SIGKILL` only,\nand leaves out the storage comparison and the repeats that the docs describe. "
+        "This table counts both\nsignals and includes those."
+        f"\n\nIt adds {added} ms to an action (median)."
+    )
 
 
 def hang_table() -> str:

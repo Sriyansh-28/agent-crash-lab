@@ -72,6 +72,10 @@ This table counts runs with any repeated step.
 | saved | 53 of 118 | 0 of 118 |
 | gap |  | 89 of 118 |
 
+Why 118 here and 51 at the top: the top number counts `SIGKILL` only,
+and leaves out the storage comparison and the repeats that the docs describe. This table counts both
+signals and includes those.
+
 It adds 2.24 ms to an action (median).
 <!-- /helper -->
 

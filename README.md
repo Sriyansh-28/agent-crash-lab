@@ -200,6 +200,7 @@ kill during the resume, and a test of whether the message a model sees after a c
   it is meant to allow a new run. Check whether the graph had finished before you resume it.
 - **The helper shares its database with the ledger.** In real use the outside system and the key store
   are separate, which is exactly why the `gap` case exists.
-- The grid ran on one laptop, in Docker under WSL 2. LangGraph is not covered yet.
+- The grid ran on one laptop, in Docker under WSL 2. LangGraph has an
+  adapter, but it is not in the grid yet.
 
 Exact versions are pinned in [requirements.txt](requirements.txt) and printed in every results file.

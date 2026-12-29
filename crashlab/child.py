@@ -11,6 +11,8 @@ def main() -> None:
     framework = setup.split("-")[0]
     adapter = importlib.import_module(f"crashlab.adapters.{framework}_adapter")
     ctx = Context.from_env()
+    if ctx.log:
+        adapter.start_log()
     step = adapter.run if ctx.attempt == 0 else adapter.resume
     step(ctx, setup, scenario)
 

@@ -34,6 +34,7 @@ class Context:
     crash_at: str
     signal_name: str
     safe: bool = False  # use the safe action helper
+    log: bool = False  # have the framework report what it does on stdout
 
     @classmethod
     def from_env(cls) -> "Context":
@@ -45,6 +46,7 @@ class Context:
             crash_at=os.environ.get("CRASH_AT", ""),
             signal_name=os.environ.get("CRASH_SIGNAL", "SIGKILL"),
             safe=os.environ.get("SAFE") == "1",
+            log=os.environ.get("LOG") == "1",
         )
 
 

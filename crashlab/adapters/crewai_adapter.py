@@ -1,12 +1,14 @@
 """CrewAI: run a Flow or Crew with checkpoints, and resume from the newest one."""
 
 import sqlite3
+import sys
 from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
 from crewai import Agent, Crew, Flow, Task
 from crewai.events import crewai_event_bus
+from crewai.events.stream_context import add_stream_sink
 from crewai.events.types.checkpoint_events import CheckpointCompletedEvent
 from crewai.flow import HumanFeedbackPending, human_feedback
 from crewai.flow.flow import and_, listen, start
@@ -28,6 +30,15 @@ ON_EVENTS: dict[str, dict[str, Any]] = {
 
 def versions() -> dict[str, str]:
     return {"crewai": version("crewai")}
+
+
+def start_log() -> None:
+    """Print every CrewAI event as JSON, in order, next to CrewAI's console output."""
+
+    def write(source: Any, event: Any) -> None:
+        sys.stdout.write(event.model_dump_json(exclude_none=True, fallback=str) + "\n")
+
+    add_stream_sink(write)
 
 
 def _config(ctx: Context, setup: str, **extra: Any) -> CheckpointConfig:

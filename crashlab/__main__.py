@@ -4,6 +4,7 @@ python -m crashlab                                              every scenario
 python -m crashlab three_steps                                  one scenario
 python -m crashlab three_steps crewai-default c:after SIGKILL   one case
 Add --safe to any of these to switch on the safe action helper.
+Add --logs to save what each process printed, and the ledger's truth, in logs/.
 """
 
 import json
@@ -17,6 +18,7 @@ from crashlab.cases import STEPS, grid
 from crashlab.runner import run_case, run_cases
 
 RESULTS = Path(__file__).parent.parent / "results"
+LOGS = Path(__file__).parent.parent / "logs"
 
 
 def show(case: dict[str, Any]) -> None:
@@ -45,13 +47,14 @@ def save(name: str, cases: list[dict[str, Any]]) -> None:
 
 def main(args: list[str]) -> None:
     safe = "--safe" in args
-    args = [arg for arg in args if arg != "--safe"]
+    log_dir = LOGS if "--logs" in args else None
+    args = [arg for arg in args if arg not in ("--safe", "--logs")]
     if len(args) == 4:
         scenario, setup, crash_at, signal_name = args
-        show(run_case(setup, scenario, crash_at, signal_name, safe))
+        show(run_case(setup, scenario, crash_at, signal_name, safe, log_dir))
         return
     for scenario in args or STEPS:
-        cases = run_cases(grid(scenario, safe), safe)
+        cases = run_cases(grid(scenario, safe), safe, log_dir)
         for case in cases:
             show(case)
         save(f"{scenario}_safe" if safe else scenario, cases)

@@ -1,12 +1,15 @@
 """Strands: run an agent or graph, and resume it with its own session manager."""
 
+import dataclasses
 import json
+import logging
+import sys
 from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
 from strands import Agent, ToolContext, tool
-from strands.hooks import AfterNodeCallEvent, MessageAddedEvent
+from strands.hooks import AfterNodeCallEvent, HookRegistry, MessageAddedEvent, events
 from strands.hooks.registry import HookOrder
 from strands.multiagent import GraphBuilder
 from strands.multiagent.graph import Graph, GraphState
@@ -28,6 +31,33 @@ PLANS = {
 
 def versions() -> dict[str, str]:
     return {"strands-agents": version("strands-agents")}
+
+
+def start_log() -> None:
+    """Print what Strands sends to Python's logging. log_hooks adds its hook events."""
+    logging.basicConfig(stream=sys.stdout, format="%(levelname)s | %(name)s | %(message)s")
+    logging.getLogger("strands").setLevel(logging.DEBUG)
+    # This one repeats the whole tool list before every step.
+    logging.getLogger("strands.tools.registry").setLevel(logging.INFO)
+
+
+def log_hooks(hooks: HookRegistry) -> None:
+    """Print each hook event's name and its plain fields, such as message and tool_use."""
+
+    def write(event: Any) -> None:
+        # "agent" and "invocation_state" hold live objects, not things to print.
+        plain = {
+            field.name: value
+            for field in dataclasses.fields(event)
+            if isinstance(value := getattr(event, field.name), str | int | float | dict | list)
+            and field.name != "invocation_state"
+        }
+        line = {"event": type(event).__name__, **plain}
+        sys.stdout.write(json.dumps(line, default=str) + "\n")
+
+    for name, event_type in vars(events).items():
+        if name.endswith("Event") and name not in ("HookEvent", "BaseHookEvent"):
+            hooks.add_callback(event_type, write)
 
 
 def run(ctx: Context, setup: str, scenario: str) -> None:
@@ -93,6 +123,8 @@ def _agent(ctx: Context, setup: str, scenario: str) -> Agent:
         session_manager=_session(ctx, setup),
         callback_handler=None,
     )
+    if ctx.log:
+        log_hooks(agent.hooks)
 
     # Registered after the session manager's own hook, so it runs once Strands
     # has done whatever saving it does for the message with the tool result.
@@ -135,6 +167,8 @@ def _graph(ctx: Context, setup: str) -> Graph:
     builder.set_entry_point("a")
     builder.set_session_manager(_session(ctx, setup))
     graph = builder.build()
+    if ctx.log:
+        log_hooks(graph.hooks)
 
     def after_save(event: AfterNodeCallEvent) -> None:
         crash_if(ctx, event.node_id, "saved")

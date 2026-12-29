@@ -45,7 +45,7 @@ using `SIGKILL`. Repeats that the documentation describes are not counted as wro
 | 7. CrewAI: JSON storage against SQLite storage | 3 of 9 | 8 of 9 |  |  |  | 3 of 9 | 8 of 9 |
 <!-- /grid -->
 
-The [results page](docs/index.html) shows every single run, including the `SIGTERM` ones, with the
+The [results page](https://sriyansh-28.github.io/agent-crash-lab/) shows every single run, including the `SIGTERM` ones, with the
 command that reproduces it.
 
 What the setups are:

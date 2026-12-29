@@ -74,23 +74,23 @@ def play(ctx: Context, setup: str, graph: StateGraph, start: dict[str, Any]) -> 
         if chunk["type"] == "task_result":
             step = chunk["payload"]["name"]
             if ctx.crash_at == f"{step}:saved" and setup != "langgraph-exit":
-                saver.wait_for(step)
+                saver.wait_for(chunk["payload"]["id"])
+                time.sleep(0.1)  # a checkpoint may follow, also saved in the background
             crash_if(ctx, step, "saved")
 
 
 class Saver(SqliteSaver):
-    """SqliteSaver that can say when a step's result has reached the disk.
+    """SqliteSaver that can say when a task's result has reached the disk.
 
     LangGraph saves on another thread, so without this "saved" would be a guess.
     """
 
-    def wait_for(self, step: str) -> None:
-        query = "SELECT value, type FROM writes WHERE channel = 'done'"
+    def wait_for(self, task_id: str) -> None:
+        query = "SELECT 1 FROM writes WHERE task_id = ?"
         while True:
             with self.lock:
-                rows = self.conn.execute(query).fetchall()
-            if any(step in self.serde.loads_typed((kind, value)) for value, kind in rows):
-                return
+                if self.conn.execute(query, (task_id,)).fetchone():
+                    return
             time.sleep(0.01)
 
 

@@ -47,9 +47,9 @@ def run_case(
         exit_codes, hung = [], False
         for attempt, point in enumerate([*crash_at.split("+"), ""]):
             crash = {"CRASH_AT": point, "CRASH_SIGNAL": signal_name, "SAFE": "1" if safe else ""}
-            command = [sys.executable, "-m", "crashlab.child", setup, scenario]
-            child, stuck = run_child(
-                command, folder, ledger, run_id, attempt, crash, log_dir and log_dir / run_id
+            child, stuck = _child(
+                folder, ledger, run_id, attempt, setup, scenario, crash,
+                log_dir and log_dir / run_id,
             )
             exit_codes.append(child.returncode)
             hung = hung or stuck
@@ -76,9 +76,9 @@ def run_case(
     return result
 
 
-def run_child(
-    command: list[str], folder: str, ledger: Ledger, run_id: str, attempt: int,
-    crash: dict[str, str], log_dir: Path | None = None,
+def _child(
+    folder: str, ledger: Ledger, run_id: str, attempt: int,
+    setup: str, scenario: str, crash: dict[str, str], log_dir: Path | None = None,
 ) -> tuple[subprocess.CompletedProcess[str], bool]:
     """Run one child process. The bool says whether it got stuck."""
     env = os.environ | crash | {
@@ -94,6 +94,7 @@ def run_child(
         # The same for LangGraph, which can send traces to LangSmith.
         "LANGSMITH_TRACING": "false",
     }
+    command = [sys.executable, "-m", "crashlab.child", setup, scenario]
     if log_dir is None:
         return _wait(command, env, ledger, run_id, attempt, subprocess.DEVNULL, subprocess.PIPE)
     log_dir.mkdir(parents=True, exist_ok=True)

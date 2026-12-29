@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-crash-lab"
+version = "0.1.0"
+description = "Kill an AI agent's process mid-task, resume it, and count which actions really repeated"
+license = "MIT"
+requires-python = ">=3.12"
+# The exact versions behind the results are in requirements.txt.
+dependencies = [
+    "crewai",
+    "strands-agents",
+    "langgraph",
+    "langgraph-checkpoint-sqlite",
+]
+
+[tool.setuptools.packages.find]
+include = ["crashlab*"]
+
+[tool.setuptools.package-data]
+crashlab = ["page.html"]

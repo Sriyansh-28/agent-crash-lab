@@ -1,7 +1,6 @@
 # Draft issue for crewAIInc/crewAI
 
-Not posted. Needs the `llm-generated` label, because it was written with an AI tool.
-Use the bug report template. Check the search again before posting.
+Posted as [crewAI issue 11817](https://github.com/crewAIInc/crewAI/issues/11817). The text below is the draft, and the issue has the final wording.
 
 **Title:** [BUG] SIGTERM handler can deadlock on `concurrent.futures`' global lock, so the process never exits
 
